@@ -16,6 +16,9 @@ app.use(
   }),
 );
 
+import authRouter from "./routers/authRouter.js";
+app.use(authRouter);
+
 const PORT = process.env.PORT ?? 8080;
 
 app.listen(PORT, (error) => {
