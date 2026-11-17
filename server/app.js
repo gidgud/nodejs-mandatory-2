@@ -35,6 +35,9 @@ app.use("/api/auth/signup", authenticationLimiter);
 import authRouter from "./routers/authRouter.js";
 app.use(authRouter);
 
+import usersRouter from "./routers/usersRouter.js";
+app.use(usersRouter);
+
 const PORT = process.env.PORT ?? 8080;
 
 app.listen(PORT, (error) => {
