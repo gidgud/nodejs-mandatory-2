@@ -91,4 +91,11 @@ router.post("/api/auth/login", async (req, res) => {
   }
 });
 
+router.get("/api/auth/me", (req, res) => {
+  if (!req.session.user) {
+    return res.status(401).send({ errorMessage: "No user signed in" });
+  }
+  res.send({ data: req.session.user });
+});
+
 export default router;
