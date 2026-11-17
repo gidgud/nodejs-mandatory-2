@@ -15,11 +15,13 @@ router.post("/api/auth/signup", async (req, res) => {
     !email ||
     !password
   ) {
-    return res
-      .status(400)
-      .send({
-        errorMessage: "Username, email, and password must be non-empty strings",
-      });
+    return res.status(400).send({
+      errorMessage: "Username, email, and password must be non-empty strings",
+    });
+  }
+
+  if (username.includes("@")) {
+    return res.status(400).send({ errorMessage: "Username cannot contain @" });
   }
 
   try {
@@ -37,6 +39,53 @@ router.post("/api/auth/signup", async (req, res) => {
         .status(409)
         .send({ errorMessage: "Username or Email already exists" });
     }
+    console.error(error);
+    res.status(500).send({ errorMessage: "Something went wrong" });
+  }
+});
+
+router.post("/api/auth/login", async (req, res) => {
+  const { identifier, password } = req.body ?? {};
+
+  if (
+    typeof identifier !== "string" ||
+    typeof password !== "string" ||
+    !identifier ||
+    !password
+  ) {
+    return res.status(400).send({
+      errorMessage: "Username/email, and password must be non-empty strings",
+    });
+  }
+
+  try {
+    const user = db
+      .prepare(
+        "SELECT id, username, role, password_hash FROM users WHERE username = ? OR email = ?",
+      )
+      .get(identifier, identifier);
+
+    const passwordMatches =
+      user && (await bcrypt.compare(password, user.password_hash));
+
+    if (!passwordMatches) {
+      return res
+        .status(401)
+        .send({ errorMessage: "Invalid username/email or password" });
+    }
+
+    req.session.regenerate((error) => {
+      if (error) {
+        return res.status(500).send({ errorMessage: "Something went wrong" });
+      }
+      req.session.user = {
+        id: user.id,
+        username: user.username,
+        role: user.role,
+      };
+      res.send({ data: req.session.user });
+    });
+  } catch (error) {
     console.error(error);
     res.status(500).send({ errorMessage: "Something went wrong" });
   }
