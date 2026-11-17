@@ -1,6 +1,7 @@
 import { Router } from "express";
 import db from "../database/connection.js";
 import bcrypt from "bcrypt";
+import { sendWelcomeEmail } from "../util/mailer.js";
 
 const router = Router();
 
@@ -33,6 +34,8 @@ router.post("/api/auth/signup", async (req, res) => {
       .run(username, email, passwordHash);
 
     res.status(201).send({ data: { id: result.lastInsertRowid, username } });
+
+    sendWelcomeEmail(email, username).catch((error) => console.error(error));
   } catch (error) {
     if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
       return res
