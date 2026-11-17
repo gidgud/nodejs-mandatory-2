@@ -98,4 +98,14 @@ router.get("/api/auth/me", (req, res) => {
   res.send({ data: req.session.user });
 });
 
+router.post("/api/auth/logout", (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).send({ errorMessage: "Something went wrong" });
+    }
+    res.clearCookie("connect.sid");
+    res.send({ data: "Logged out" });
+  });
+});
+
 export default router;
