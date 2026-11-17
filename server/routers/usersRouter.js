@@ -1,10 +1,23 @@
 import { Router } from "express";
-import { isAuthenticated } from "../middleware/authMiddleware.js";
+import { isAuthenticated, isAdmin } from "../middleware/authMiddleware.js";
+import db from "../database/connection.js";
 
 const router = Router();
 
 router.get("/api/profile", isAuthenticated, (req, res) => {
   res.send({ data: req.session.user });
+});
+
+router.get("/api/users", isAuthenticated, isAdmin, (req, res) => {
+  try {
+    const users = db
+      .prepare("SELECT id, username, role, email, created_at FROM users")
+      .all();
+    res.send({ data: users });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).send({ errorMessage: "Something went wrong" });
+  }
 });
 
 export default router;
