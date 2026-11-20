@@ -18,8 +18,6 @@
 
 <h1>Site name</h1>
 
-<p>user: {JSON.stringify($user)}, checked: {$authChecked}</p>
-
 <Router>
   <nav>
     <Link to="/">Home</Link>
