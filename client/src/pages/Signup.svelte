@@ -24,10 +24,23 @@
 </script>
 
 <form onsubmit={signup}>
-  <input type="text" autocomplete="username" bind:value={username} required />
-  <input type="email" autocomplete="email" bind:value={email} required />
+  <input
+    type="text"
+    placeholder="username"
+    autocomplete="username"
+    bind:value={username}
+    required
+  />
+  <input
+    type="email"
+    placeholder="email"
+    autocomplete="email"
+    bind:value={email}
+    required
+  />
   <input
     type="password"
+    placeholder="password"
     autocomplete="new-password"
     bind:value={password}
     required

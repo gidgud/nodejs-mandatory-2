@@ -27,9 +27,16 @@
 </script>
 
 <form onsubmit={handleSubmit}>
-  <input type="text" autocomplete="username" bind:value={identifier} required />
+  <input
+    type="text"
+    placeholder="username/email"
+    autocomplete="username"
+    bind:value={identifier}
+    required
+  />
   <input
     type="password"
+    placeholder="password"
     autocomplete="current-password"
     bind:value={password}
     required
