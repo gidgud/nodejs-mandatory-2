@@ -5,7 +5,17 @@ import db from "../database/connection.js";
 const router = Router();
 
 router.get("/api/profile", isAuthenticated, (req, res) => {
-  res.send({ data: req.session.user });
+  try {
+    const user = db
+      .prepare(
+        "SELECT username, email, role, created_at FROM users WHERE id = ?",
+      )
+      .get(req.session.user.id);
+    res.send({ data: user });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).send({ errorMessage: "Something went wrong" });
+  }
 });
 
 router.get("/api/users", isAuthenticated, isAdmin, (req, res) => {
