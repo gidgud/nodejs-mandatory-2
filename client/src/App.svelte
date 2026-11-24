@@ -1,10 +1,11 @@
 <script>
   import { user, authChecked } from "./stores/userStore.js";
   import { onMount } from "svelte";
-  import { Router, Route, Link } from "svelte-routing";
+  import { Router, Route, Link, navigate } from "svelte-routing";
   import Home from "./pages/Home.svelte";
   import Login from "./pages/Login.svelte";
-  import { Toaster } from "svelte-sonner";
+  import { Toaster, toast } from "svelte-sonner";
+  import { fetchPost } from "./util/fetch.js";
 
   onMount(async () => {
     const response = await fetch("/api/auth/me");
@@ -14,6 +15,18 @@
     }
     authChecked.set(true);
   });
+
+  async function logout() {
+    const result = await fetchPost("/api/auth/logout");
+
+    if (result.errorMessage) {
+      toast.error(result.errorMessage);
+    } else {
+      user.set(null);
+      toast.success("Logged out!");
+      navigate("/");
+    }
+  }
 </script>
 
 <h1>Site name</h1>
@@ -21,7 +34,13 @@
 <Router>
   <nav>
     <Link to="/">Home</Link>
-    <Link to="/login">Login</Link>
+
+    {#if $user}
+      <span>Welcome {$user.username} </span>
+      <button onclick={logout}>Logout</button>
+    {:else}
+      <Link to="/login">Login</Link>
+    {/if}
   </nav>
 
   <Route path="/"><Home /></Route>
