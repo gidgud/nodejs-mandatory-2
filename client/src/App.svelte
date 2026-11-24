@@ -6,6 +6,7 @@
   import Login from "./pages/Login.svelte";
   import { Toaster, toast } from "svelte-sonner";
   import { fetchPost } from "./util/fetch.js";
+  import Signup from "./pages/Signup.svelte";
 
   onMount(async () => {
     const response = await fetch("/api/auth/me");
@@ -40,11 +41,13 @@
       <button onclick={logout}>Logout</button>
     {:else}
       <Link to="/login">Login</Link>
+      <Link to="/signup">Sign Up</Link>
     {/if}
   </nav>
 
   <Route path="/"><Home /></Route>
   <Route path="/login"><Login /></Route>
+  <Route path="/signup"><Signup /></Route>
 </Router>
 
 <Toaster />
