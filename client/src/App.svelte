@@ -8,6 +8,7 @@
   import { fetchPost } from "./util/fetch.js";
   import Signup from "./pages/Signup.svelte";
   import Profile from "./pages/Profile.svelte";
+  import Admin from "./pages/Admin.svelte";
 
   onMount(async () => {
     const response = await fetch("/api/auth/me");
@@ -41,6 +42,10 @@
       <span>Welcome {$user.username} </span>
       <button onclick={logout}>Logout</button>
       <Link to="/profile">Profile</Link>
+
+      {#if $user.role === "admin"}
+        <Link to="/admin">Admin</Link>
+      {/if}
     {:else}
       <Link to="/login">Login</Link>
       <Link to="/signup">Sign Up</Link>
@@ -51,6 +56,7 @@
   <Route path="/login"><Login /></Route>
   <Route path="/signup"><Signup /></Route>
   <Route path="/profile"><Profile /></Route>
+  <Route path="/admin"><Admin /></Route>
 </Router>
 
 <Toaster />
