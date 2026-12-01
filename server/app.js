@@ -3,10 +3,13 @@ import "dotenv/config";
 import express from "express";
 import session from "express-session";
 import rateLimit from "express-rate-limit";
+import path from "path";
 
 const app = express();
 
 app.use(express.json());
+
+app.use(express.static("../client/dist"));
 
 app.use(
   session({
@@ -37,6 +40,10 @@ app.use(authRouter);
 
 import usersRouter from "./routers/usersRouter.js";
 app.use(usersRouter);
+
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.resolve("../client/dist/index.html"));
+});
 
 const PORT = process.env.PORT ?? 8080;
 
