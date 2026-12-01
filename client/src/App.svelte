@@ -55,8 +55,27 @@
   <Route path="/"><Home /></Route>
   <Route path="/login"><Login /></Route>
   <Route path="/signup"><Signup /></Route>
-  <Route path="/profile"><Profile /></Route>
-  <Route path="/admin"><Admin /></Route>
+  <Route path="/profile">
+    {#if !$authChecked}
+      <p>Loading</p>
+    {:else if $user}
+      <Profile />
+    {:else}
+      <Login />
+    {/if}
+  </Route>
+
+  <Route path="/admin">
+    {#if !$authChecked}
+      <p>Loading</p>
+    {:else if $user?.role === "admin"}
+      <Admin />
+    {:else if $user}
+      <p>Admins only</p>
+    {:else}
+      <Login />
+    {/if}
+  </Route>
 </Router>
 
 <Toaster />
